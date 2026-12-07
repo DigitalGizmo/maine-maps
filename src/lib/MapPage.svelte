@@ -263,6 +263,9 @@
     align-items: flex-start;
     justify-content: center;
     padding-left: 1em;
+    /* Lets .image-area size against this panel's real width (cqw) rather than
+       100vw, which includes the scrollbar and overflows the thumbnails */
+    container-type: inline-size;
   }
 
   .image-area {
@@ -270,7 +273,8 @@
     background-color: #2c2c2c;
     position: relative;
     overflow: hidden;
-    height: min(70vh, calc((100vw - 120px) / var(--ar)));
+    /* 110px = thumbnail column (90 + 4 border + 8 padding) + a little slack */
+    height: min(70vh, calc((100cqw - 110px) / var(--ar)));
     width: auto;
   }
 
@@ -500,7 +504,7 @@
     }
 
     .image-area {
-      height: min(90vh, calc((60vw - 120px) / var(--ar)));
+      height: min(90vh, calc((100cqw - 110px) / var(--ar)));
     }
 
     .text-panel {
