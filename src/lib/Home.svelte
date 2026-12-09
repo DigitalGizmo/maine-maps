@@ -428,7 +428,6 @@
 
     .main-menu ul li p.map-blurb {
       grid-area: 2 / 2;
-      background-color: #222;
       font-size: 0.9rem;
       line-height: 1.35;
       padding: 0.5em 0.6em 0.75em;
