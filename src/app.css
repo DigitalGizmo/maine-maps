@@ -40,10 +40,36 @@
   font-style: italic;
 }
 
+/* Source Sans 3 variable fonts: one file per style covers weights 200–900 */
+@font-face {
+  font-family: "source-sans-3";
+  src: url('./assets/fonts/SourceSans3/SourceSans3-VariableFont_wght.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "source-sans-3";
+  src: url('./assets/fonts/SourceSans3/SourceSans3-Italic-VariableFont_wght.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+}
+
 body {
   padding: 0;
   margin: 0;
   font-family: "gitan-latn", serif;
+}
+
+/* Elements Juliet designated for Source Sans (stand-in for the spec's Myriad Pro) */
+.prompt,
+.map-blurb,
+.interpretive,
+.nav-label,
+.banner-slant-right h2,
+.thumb-label,
+.text-panel h3 {
+  font-family: "source-sans-3", sans-serif;
 }
 
 #app {
