@@ -213,8 +213,12 @@
     margin-right: 3px;
   }
 
+  /* Fill the whole tile so no gap opens above the name-block in square-ish windows */
   .main-menu ul li img {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
   }
 
   .main-menu ul li a {
@@ -233,7 +237,9 @@
 
   .main-menu ul li a div.name-block {
     background-color: #015f82;
-    height: 160px;
+    /* 160px once tiles hit their 320px max width (viewport >= 1600px, e.g. the kiosk);
+       grows below that as narrower tiles wrap the blurb onto more lines */
+    height: max(160px, calc(160px + (1600px - 100vw) / 12));
     position: absolute;
     bottom: 0;
     left: 0;
@@ -303,8 +309,9 @@
     font-style: italic;
   }
 
-  /* ── Narrow portrait (phones, small tablets) ── */
-  @media (max-width: 700px) {
+  /* ── Stacked rows: narrow or short windows (phones, tablets, small laptop windows),
+     where horizontal tiles leave too little map visible above the name-block ── */
+  @media (max-width: 900px), (max-height: 650px) {
     header {
       height: auto;
     }
@@ -397,6 +404,7 @@
       width: 50%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
     }
 
     .main-menu ul li h3.date {
